@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Sitemap: https://thesoongyeol.brandrium.kr/sitemap.xml
+
+#DaumWebMasterTool:f7bed644a01313a715ed142a3a3271241a1299d8517a87876201cc67a856b7ef:52/+Ob5WPIdvMu1wVX31Ew==
