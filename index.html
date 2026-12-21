@@ -354,6 +354,38 @@ section:nth-of-type(even) form{background:var(--bg)}
   .add span{grid-column:1/-1;grid-row:2;font-size:14px;color:var(--ink2)}
 }
 @media (max-width:399px){.pt tr{grid-template-columns:1fr}}  /* 320~399px: 1,100,000원이 반 칸에 안 들어감 */
+/* 소식(정식판만, tools/site-blog-update.py가 채움): 첫 화면 #news 칸과 blog/ 쪽이 이 꾸밈을 같이 씀. 움직임 없음 */
+.news{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.news a{display:flex;flex-direction:column;gap:8px;height:100%;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);text-decoration:none;overflow:hidden;transition:border-color .3s}
+.news a:hover{border-color:var(--ink2)}
+.news img{display:block;width:calc(100% + 44px);max-width:none;margin:-22px -22px 10px;aspect-ratio:16/10;object-fit:cover;background:var(--bg2)}
+.news .k{font-size:13px;font-weight:600;color:var(--accent)}
+.news strong{font-size:18px;font-weight:600;line-height:1.45;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news .t{font-size:14.5px;line-height:1.65;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news a:not(:has(img)) .t{-webkit-line-clamp:5}
+.news time{margin-top:auto;padding-top:8px;font-size:13px;color:var(--ink2)}
+.more-links{display:flex;flex-wrap:wrap;gap:10px 28px;margin:28px 0 0;font-size:15px}
+.more-links a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.more-links a:hover{border-color:var(--ink)}
+.h-page{margin:0;font-family:var(--display);font-weight:var(--display-w);font-size:clamp(34px,4.4vw,56px);line-height:1.2;letter-spacing:-.04em}
+.sec .sub{margin:16px 0 0;max-width:40em;color:var(--ink2)}
+.h-sub{margin:clamp(48px,6vw,80px) 0 20px;font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.03em}
+.post{max-width:760px;margin:0 auto;padding:clamp(56px,8vw,112px) var(--pad) 0}
+.post .k{margin:0;font-size:14px;font-weight:600}
+.post .k a{color:var(--accent);text-decoration:none}
+.post h1{margin:12px 0 0;font-family:var(--display);font-weight:var(--display-w);font-size:clamp(28px,3.6vw,44px);line-height:1.3;letter-spacing:-.04em}
+.post>time{display:block;margin-top:12px;font-size:14px;color:var(--ink2)}
+.post .body{margin-top:clamp(32px,4vw,48px);font-size:17px;line-height:1.85}
+.post .body h2{margin:44px 0 12px;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.post .body p{margin:0 0 1.2em}
+.post figure{margin:28px 0}
+.post figure img{display:block;width:100%;height:auto;border-radius:var(--r)}
+.post .back{display:flex;flex-wrap:wrap;gap:10px;margin:48px 0 0}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid var(--btn-bg);border-radius:var(--r);background:var(--btn-bg);color:var(--btn-ink);font:600 15px/1 var(--ko);text-decoration:none}
+.pill.line{background:transparent;color:var(--ink);border-color:var(--ink2)}
+body:not(:has(#m-nav)) .menu-btn{display:none}  /* 소식 쪽엔 휴대폰 메뉴 창이 없음: 아래 연락 줄로 대신 */
+@media (max-width:899px){.news{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599px){.news{grid-template-columns:minmax(0,1fr)}}
 
 @media (max-width:899px){.grid,.dir .grid,.space .grid,.visit .grid{grid-template-columns:1fr}.dir figure{max-width:380px}.space .copy{order:0}}
 </style>
@@ -825,6 +857,14 @@ section:nth-of-type(even) form{background:var(--bg)}
 <div class="done" id="done" hidden tabindex="-1"><h3>상담 신청을 받았습니다</h3><p>남겨 주신 번호로 연락드리겠습니다.</p><p id="done-demo" hidden>시험 모드라 실제로 접수되지는 않았습니다.</p></div>
 </div>
 </div>
+</div>
+</section>
+<section id="news">
+<div class="wrap">
+<div class="head"><h2>소식</h2><p>더순결 네이버 블로그의 최근 글입니다.</p></div>
+<!--news-->
+<ul class="news"><li><a href="https://blog.naver.com/the_soongyeol/224524454860" target="_blank" rel="noopener"><span class="k">뷰티상식</span><strong>성신여대 윤곽관리, 얼굴 라인부터 피부 컨디션까지 달라진 관리 후기</strong><span class="t">안녕하세요. 성신여대 더순결 에스테틱 원장입니다. 오늘은 관리하면서 제대로 팔 운동을 한 날이에요ㅎㅎ 얼굴 윤곽부터 이중턱, 피부결까지 전체적으로 관리해 드렸는데요, 관리하는 모습을 직접 영상으로 담아봤습니다. 같은…</span><time datetime="2026-12-21">2026년 12월 21일</time></a></li><li><a href="https://blog.naver.com/the_soongyeol/224523502624" target="_blank" rel="noopener"><img src="blog/n/c93689971f6d.jpg" alt="" loading="lazy" decoding="async"><span class="k">뷰티상식</span><strong>성신여대 경락, 나이 들어 보이는 얼굴의 고민! 윤곽관리 1회 전후</strong><span class="t">얼굴이 작아지는 것과 어려 보이는 것은 조금 다른 이야기입니다. 이번 고객님은 실제 나이보다 나이 들어 보이는 얼굴이 고민이셨는데요, 볼 주변의 볼륨감이 부족해 보이고 팔자주름이 도드라져 보여, 중안부와 하관의 균형…</span><time datetime="2026-12-20">2026년 12월 20일</time></a></li><li><a href="https://blog.naver.com/the_soongyeol/224522636200" target="_blank" rel="noopener"><img src="blog/n/1b7d419a36f3.jpg" alt="" loading="lazy" decoding="async"><span class="k">뷰티상식</span><strong>성신여대 윤곽관리, 무조건 작은 얼굴이 예쁜 얼굴일까요? 이중턱 집중관리 1회 후기</strong><span class="t">안녕하세요. 성신여대 더순결 에스테틱 원장입니다. 저는 윤곽관리를 할 때 무조건 얼굴을 작고 갸름하게 만드는 것만을 목표로 하지 않습니다. 얼굴에서 볼륨이 살아야 하는 부분과 정돈되어야 하는 부분을 구분하는 것이 중…</span><time datetime="2026-12-19">2026년 12월 19일</time></a></li><li><a href="https://blog.naver.com/the_soongyeol/224521884043" target="_blank" rel="noopener"><span class="k">뷰티상식</span><strong>성신여대 어깨 목 관리｜승모근부터 어깨라인까지, 1회 관리 비포·애프터</strong><span class="t">안녕하세요 :) 성신여대 더순결 에스테틱 원장입니다. 오늘은 어제 진행했던 어깨·목 관리 모습을 보여드리려고 해요. 평소 어깨가 자주 뭉치거나 목이 답답하고, 승모근 때문에 옷을 입었을 때 어깨라인이 신경 쓰이시는…</span><time datetime="2026-12-18">2026년 12월 18일</time></a></li><li><a href="https://blog.naver.com/the_soongyeol/224521852607" target="_blank" rel="noopener"><img src="blog/n/80e3473484f0.png" alt="" loading="lazy" decoding="async"><span class="k">뷰티상식</span><strong>성신여대 윤곽관리｜이중턱 집중관리 1회 비포·애프터</strong><span class="t">안녕하세요 :) 성신여대 더순결 에스테틱 원장입니다. 오늘은 어제 진행했던 이중턱 관리를 소개해 드리려고 해요. 관리하면서 영상도 촬영하고 전후 사진도 남겨보았는데요. 이중턱과 얼굴 라인이 고민이신 분들께 보여드리면…</span><time datetime="2026-12-18">2026년 12월 18일</time></a></li><li><a href="https://blog.naver.com/the_soongyeol/224506359901" target="_blank" rel="noopener"><img src="blog/n/840eb3bad3cc.png" alt="" loading="lazy" decoding="async"><span class="k">뷰티상식</span><strong>아침마다 붓는 얼굴, 왜 그럴까요? 얼굴 붓기의 원인과 관리법</strong><span class="t">아침마다 붓는 얼굴, 왜 그럴까요? 얼굴 붓기의 원인과 관리법 안녕하세요. 성신여대 프라이빗 에스테틱 더순결입니다. 아침에 일어나 거울을 보면 유독 얼굴이 부어 있거나 평소보다 턱선이 흐릿해 보이는 날이 있으시죠?…</span><time datetime="2026-12-06">2026년 12월 6일</time></a></li></ul><p class="more-links"><a href="blog/">소식 전체 보기 ›</a><a href="https://blog.naver.com/the_soongyeol" target="_blank" rel="noopener">네이버 블로그 ›</a></p>
+<!--/news-->
 </div>
 </section>
 <section id="faq">
