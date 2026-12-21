@@ -4,7 +4,7 @@
 # 하는 일: index.html의 <!--news-->~<!--/news--> 칸, blog/<글id>/index.html, blog/index.html, sitemap.xml, blog/data.json.
 # 한쪽을 못 읽으면 지난번 글을 그대로 둔다(서버가 잠깐 멈춰도 글이 사라지지 않게). 글 모양은 index.html의 머리·바닥·꾸밈을 그대로 빌린다.
 # 시험: python3 update.py --posts 예시.json  (어드민 서버 대신 파일을 읽고, 사진 자리에 내 컴퓨터 파일 경로도 받는다)
-import hashlib, html, json, os, re, shutil, sys, urllib.request, xml.etree.ElementTree as ET
+import hashlib, html, json, os, re, shutil, sys, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -20,6 +20,8 @@ HOME_N, NAVER_N = 6, 12
 
 
 def get(url, limit=4_000_000):
+    # 사진 파일 이름에 한글이 있으면 그대로는 못 보낸다('ascii' 오류, 루미북 12-22) → 주소 글자로 바꾼다. 영문·%·?=& 는 그대로
+    url = urllib.parse.quote(url, safe=':/?&=%#')
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (brandrium site updater)'})
     with urllib.request.urlopen(req, timeout=30) as r:
         b = r.read(limit + 1)
